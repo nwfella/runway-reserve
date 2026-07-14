@@ -4,5 +4,18 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   base: './',
-  plugins: [react(), tailwindcss()],
+  build: {
+    modulePreload: false,
+  },
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: 'strip-crossorigin',
+      enforce: 'post',
+      transformIndexHtml(html) {
+        return html.replace(/\s*crossorigin(="[^"]*")?/gi, '');
+      }
+    }
+  ],
 })
